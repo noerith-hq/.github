@@ -20,7 +20,7 @@ jobs:
   validate:
     name: Validate release request
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Validate tag
         env:
@@ -36,7 +36,7 @@ jobs:
   publish:
     name: Publish release
     needs: validate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:

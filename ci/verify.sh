@@ -25,6 +25,16 @@ grep -Fq 'runs-on: ubuntu-24.04' .github/workflows/secure-ci.yml || {
   exit 1
 }
 
+grep -Fq 'runs-on: ubuntu-24.04' .github/workflows/release.yml || {
+  echo 'Release workflow must use the pinned ubuntu-24.04 runner image' >&2
+  exit 1
+}
+
+if grep -RIn -E 'runs-on:[[:space:]]*ubuntu-latest' .github/workflows; then
+  echo 'Workflows must not use ubuntu-latest; pin ubuntu-24.04' >&2
+  exit 1
+fi
+
 grep -Fq 'persist-credentials: false' .github/workflows/secure-ci.yml || {
   echo 'Reusable CI checkout must not persist GitHub credentials' >&2
   exit 1
